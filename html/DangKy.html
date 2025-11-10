@@ -1,0 +1,101 @@
+
+<!DOCTYPE HTML>
+<html lang="vi">
+<head>
+<title>Đăng Ký - Sally Dang News</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Online Login Form Responsive Widget,Login form widgets, Sign up Web forms , Login signup Responsive web form,Flat Pricing table,Flat Drop downs,Registration Forms,News letter Forms,Elements" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
+function hideURLbar(){ window.scrollTo(0,1); } </script>
+<link rel="stylesheet" href="../css/style.css" type="text/css" media="all" />
+<link rel="stylesheet" href="../css/font-awesome.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+	<script type="module" src="../js/config.js"></script>
+	<script type="module" src="../js/auth.js"></script>
+</head>
+<body>
+<div class="center-container">
+	<div class="header-w3l">
+		<h1>Sally Dang News</h1>
+	</div>
+	<div class="main-content-agile">
+		<div class="sub-main-w3">	
+			<div class="wthree-pro">
+				<h2>Đăng Ký</h2>
+			</div>
+			<form action="#" method="post" id="registerForm">
+    <div class="pom-agile">
+        <input placeholder="Tên" name="Name" class="name" type="text" required id="name">
+        <span class="icon1"><i class="fa fa-user" aria-hidden="true"></i></span>
+    </div>
+    <div class="pom-agile">
+        <input placeholder="E-mail" name="Email" class="email" type="email" required id="email">
+        <span class="icon2"><i class="fa fa-envelope" aria-hidden="true"></i></span>
+    </div>
+    <div class="pom-agile">
+        <input placeholder="Username" name="Username" class="user" type="text" required id="username">
+        <span class="icon3"><i class="fa fa-user" aria-hidden="true"></i></span>
+    </div>
+    <div class="pom-agile">
+        <input placeholder="Mật khẩu" name="Password" class="pass" type="password" required id="password">
+        <span class="icon4"><i class="fa fa-lock" aria-hidden="true"></i></span>
+    </div>
+    <div class="pom-agile">
+        <input placeholder="Xác nhận Mật khẩu" name="ConfirmPassword" class="pass" type="password" required id="confirm_password">
+        <span class="icon5"><i class="fa fa-lock" aria-hidden="true"></i></span>
+    </div>
+    <div class="sub-w3l">
+        <span style="color: white;">Đã có tài khoản rồi? <a href="../html/DangNhap.html">Đăng nhập ngay</a></span>
+        <div class="right-w3l">
+            <input type="submit" value="Đăng ký">
+        </div>
+    </div>
+</form>
+
+<script>
+  document.getElementById("registerForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // Ngăn form reload
+
+    // Lấy dữ liệu từ input
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
+
+    // Kiểm tra mật khẩu khớp
+    if (password !== confirmPassword) {
+      alert("Mật khẩu không khớp!");
+      return;
+    }
+
+    // Tạo đối tượng người dùng
+    const user = {
+      name: name,
+      email: email,
+      username: username,
+      password: password // ❗Có thể mã hóa sau nếu cần
+    };
+
+    // Lưu vào LocalStorage (dùng username làm key, hoặc lưu mảng)
+    localStorage.setItem("user_" + username, JSON.stringify(user));
+
+    alert("Đăng ký thành công!");
+
+    // Optional: Chuyển sang trang đăng nhập
+    window.location.href = "../html/DangNhap.html";
+  });
+</script>
+
+		</div>
+	</div>
+
+	<div class="footer">
+		<p>&copy; 2025 Sally Dang. Tất cả quyền được bảo lưu.</p>
+	</div>
+
+	
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<html lang="vi">
+<head>
+<title>Đăng Nhập - Sally Dang News</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Online Login Form Responsive Widget,Login form widgets, Sign up Web forms , Login signup Responsive web form,Flat Pricing table,Flat Drop downs,Registration Forms,News letter Forms,Elements" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
+function hideURLbar(){ window.scrollTo(0,1); } </script>
+<link rel="stylesheet" href="../css/style.css" type="text/css" media="all" /> <!-- Style-CSS --> 
+<link rel="stylesheet" href="../css/font-awesome.css"> <!-- Font-Awesome-Icons-CSS -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- main -->
+<div class="center-container">
+	<!--header-->
+	<div class="header-w3l">
+		<h1>Sally Dang News</h1>
+	</div>
+	<!--//header-->
+	<div class="main-content-agile">
+		<div class="sub-main-w3">	
+			<div class="wthree-pro">
+				<h2>Đăng nhập</h2>
+			</div>
+			<form action="#" method="post" id="loginForm"  onsubmit="login(event);">
+				<div class="pom-agile">
+					<input placeholder="Username" name="Name" class="user" type="text" required id="username" style="outline: none;font-size: .9em; padding: 1em 3em 1em 1em; border: none; margin-bottom: 0.3em; background: rgba(255, 255, 255, 0.85); width: 82%; color: #000; border-radius: 30px; font-weight: 400; font-family: 'Open Sans', sans-serif; letter-spacing: 1px;">
+					<span class="icon1"><i class="fa fa-user" aria-hidden="true"></i></span>
+				</div>
+				<div class="pom-agile">
+					<input  placeholder="Mật khẩu" name="Password" class="pass" type="password" required id="password">
+					<span class="icon2"><i class="fa fa-lock" aria-hidden="true"></i></span>
+				</div>
+				<div class="sub-w3l">
+						<span style="color: white;">Bạn chưa có tài khoản? <a href="../html/DangKy.html">Đăng ký ngay</a></span>
+					<div class="right-w3l">
+						<input type="submit" value="Đăng nhập">
+					</div>
+				</div>
+			</form>
+			 <script>
+  function login(event) {
+    event.preventDefault(); // Ngăn form reload
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    // Lấy dữ liệu người dùng từ LocalStorage
+    const storedUser = localStorage.getItem("user_" + username);
+
+    if (!storedUser) {
+      alert("Tài khoản không tồn tại!");
+      return;
+    }
+
+    const userData = JSON.parse(storedUser);
+
+    // Kiểm tra mật khẩu
+    if (userData.password === password) {
+      alert("Đăng nhập thành công!");
+      
+      // 👉 Lưu trạng thái đăng nhập (tuỳ chọn)
+      localStorage.setItem("loggedInUser", username);
+
+      // 👉 Chuyển hướng sang trang chính (tuỳ bạn)
+      window.location.href = "../html/trang_chu.html"; 
+    } else {
+      alert("Mật khẩu không đúng!");
+    }
+  }
+</script>
+
+		</div>
+	</div>
+
+	<div class="footer">
+		<p>&copy; 2025 Sally Dang. Tất cả quyền được bảo lưu.</a></p>
+	</div>
+
+	<script type="module" src="../js/config.js"></script>
+	<script type="module" src="../js/auth.js"></script>
+</div>
+</body>
+</html>

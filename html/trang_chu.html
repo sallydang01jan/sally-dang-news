@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang chủ - Sally Dang News</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/trang-chu.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scrolltop.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-dark">
+  
+  <header>
+        <div class="branding d-flex">
+            <div id="top-info" class="d-flex col-4 p-1 text-light">
+  <div id="datetime">Đang tải ngày giờ...</div>
+  <div id="location" class="ms-3">Đang định vị...</div>
+</div>
+
+<script>
+  function updateDateTime() {
+    const now = new Date();
+    const day = now.getDate().toString().padStart(2, '0');
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const seconds = now.getSeconds().toString().padStart(2, '0');
+    const formattedTime = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+    document.getElementById("datetime").textContent = formattedTime;
+  }
+
+  updateDateTime();
+  setInterval(updateDateTime, 1000);
+
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(async function (position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        try {
+          // Gọi API để lấy thông tin thành phố
+          const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=vi`);
+          const data = await response.json();
+
+          const city = data.city || data.locality || "Không xác định";
+          document.getElementById("location").textContent = `📍 ${city}`;
+        } catch (error) {
+          document.getElementById("location").textContent = "Không lấy được vị trí";
+          console.error("Lỗi khi lấy địa chỉ:", error);
+        }
+      }, function (err) {
+        document.getElementById("location").textContent = "Từ chối truy cập vị trí";
+      });
+    } else {
+      document.getElementById("location").textContent = "Trình duyệt không hỗ trợ định vị";
+    }
+  }
+
+  getLocation();
+</script>
+
+            <div class="d-flex align-items-center justify-content-between w-100">
+    <!-- Tiêu đề cố định -->
+    <a href="../html/trang-chu.html" class="text-decoration-none">
+        <h4 class="ms-3 my-0 text-center text-white">Sally Dang News</h4>
+    </a>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="search-bar d-flex align-items-center position-relative">
+        <input type="text" placeholder="Nhập nội dung cần tìm..." id="search-input"
+               class="form-control"
+               style="width: 0; opacity: 0; transition: width 0.3s, opacity 0.3s;">
+        <button id="search-btn" class="btn btn-secondary ms-2">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    const searchBtn = document.getElementById("search-btn");
+    const searchInput = document.getElementById("search-input");
+
+    let searchVisible = false;
+
+    searchBtn.addEventListener("click", function (e) {
+        e.preventDefault(); // Không gửi form nếu có
+
+        if (!searchVisible) {
+            // Hiển thị ô input
+            searchInput.style.width = "150px";
+            searchInput.style.opacity = "1";
+            searchInput.focus();
+            searchVisible = true;
+        } else {
+            // Nếu đã hiển thị và có nội dung => thực hiện tìm kiếm
+            const query = searchInput.value.trim();
+            if (query) {
+                window.location.href = `search.html?q=${encodeURIComponent(query)}`;
+            } else {
+                // Ẩn lại nếu không có nội dung
+                searchInput.style.width = "0";
+                searchInput.style.opacity = "0";
+                searchVisible = false;
+            }
+        }
+    });
+</script>
+
+               <div class="d-flex align-items-center me-5">
+  <span id="usernameDisplay" style="font-size: 18px; margin-left: 50px; margin-bottom: 20px; cursor: pointer;width: 100px"></span>
+</div>
+
+<script>
+  function displayUsername() {
+    const username = localStorage.getItem('loggedInUser'); // Lưu đúng key từ đăng nhập
+    const usernameDisplay = document.getElementById("usernameDisplay");
+
+    if (username) {
+      usernameDisplay.innerText = `${username}`;
+      usernameDisplay.onclick = () => {
+        const confirmLogout = confirm("Bạn có muốn đăng xuất không?");
+        if (confirmLogout) {
+          logout();
+        }
+      };
+    } else {
+      // Nếu chưa đăng nhập thì hiện nút đăng nhập
+      usernameDisplay.innerHTML = `<a href="dangnhap.html" style="color: white; text-decoration: none;">Đăng nhập</a>`;
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('loggedInUser');
+    window.location.href = 'trang_chu.html'; // hoặc trang đăng nhập
+  }
+
+  displayUsername();
+</script>
+
+
+            </div>
+            <div class="header-border"></div>
+            <nav class="navbar navbar-expand-lg navbar-nav navbar-custom">
+                <div class="navbar-container">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-flex flex-wrap">
+                        <li class="nav-item"><a class="nav-link" href="tin_trong_nuoc.html">Tin trong nước</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tin_quoc_te.html">Tin quốc tế</a></li>
+                        <li class="nav-item"><a class="nav-link" href="doi_song.html">Đời sống</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ban_doc.html">Bạn đọc</a></li>
+                        <li class="nav-item"><a class="nav-link" href="van_hoa_giai_tri.html">Văn hóa - Giải trí</a></li>
+                        <li class="nav-item"><a class="nav-link" href="du_lich_va_an_.html">Du lịch và Ăn</a></li>
+                    </ul>
+                </div>
+            </nav>
+        
+    </header>
+
+  <div class="headline-title">
+    <h1>Tin nổi bật</h1>
+  </div>
+  
+  <div class="headline">
+    <div class="container my-4 align-items-center">
+      <div class="row">
+        <div class="col-md-4" id="news">
+          <a href="trang_chi_tiet_58.html">
+            <img src="../images/Screenshot Capture - 2025-06-04 - 07-48-07.png" alt="Quán cafe đầu tiên cấm khách dùng laptop ngồi làm việc">
+            <p class="headline-newstype">Đời sống</p>
+            <p class="mt-2 fw-bold news-name">Quán cafe đầu tiên cấm khách dùng laptop ngồi làm việc</p>
+            <p class="description">Quán cafe đau đầu vì đông khách nhưng doanh thu không tăng do mọi người chỉ gọi một ly nước rồi ngồi làm việc trong nhiều giờ.</p>
+          </a>
+        </div>
+        <div class="col-md-4" id="news">
+          <a href="trang_chi_tiet_68.html">
+            <img src="../images/Screenshot Capture - 2025-06-04 - 07-25-32.png" alt="">
+            <p class="headline-newstype">Bạn đọc</p>
+            <p class="mt-2 fw-bold news-name">Conan Gray – chàng mộng mơ (một bài thơ lục bát)</p>
+            <p class="description">Thơ của Đặng Kim Ngân</p>
+          </a>
+        </div>
+        <div class="col-md-4" id="news">
+          <a href="trang_chi_tiet_25.html">
+            <img src="../images/Screenshot Capture - 2025-05-20 - 21-58-55.png" alt="Thành phố Nhật bổ nhiệm chó làm giám đốc sân bay">
+            <p class="headline-newstype">Tin quốc tế</p>
+            <p class="mt-2 fw-bold news-name">Thành phố Nhật bổ nhiệm chó làm giám đốc sân bay</p>
+            <p class="description">Giới chức thành phố Odate bổ nhiệm hai anh em chó Akita làm giám đốc sân bay Odate-Noshiro ở tỉnh Akita, nhằm thu hút sự chú ý đến giống chó này.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="headline-container">
+    <a href="../html/trang_chi_tiet_66.html">
+      <img src="../images/conan gray featured final.png" alt="">
+    </a>
+  </div>
+  
+  <div class="news-carousel">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Tin Chuyên Đề</h3>
+        </div>
+        <div id="newsCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_16.html">
+                    <img src="../images/Screenshot Capture - 2025-05-19 - 18-27-31.png" alt="Hà Nội khởi công cầu Tứ Liên gần 20.000 tỷ đồng">
+                    <p class="chuyen-muc">Tin trong nước</p>
+                    <p class="mt-2 fw-bold news-name">Hà Nội khởi công cầu Tứ Liên gần 20.000 tỷ đồng</p>
+                    <p class="description">Dự án đầu tư xây dựng cầu Tứ Liên và đường hai đầu cầu từ nút giao với đường Nghi Tàm đến nút giao với đường Trường Sa dự kiến hoàn thành vào năm 2027.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_25.html">
+                    <img src="../images/Screenshot Capture - 2025-05-20 - 21-58-55.png" alt="Thành phố Nhật bổ nhiệm chó làm giám đốc sân bay">
+                    <p class="chuyen-muc">Tin quốc tế</p>
+                    <p class="mt-2 fw-bold news-name">Thành phố Nhật bổ nhiệm chó làm giám đốc sân bay</p>
+                    <p class="description">Giới chức thành phố Odate bổ nhiệm hai anh em chó Akita làm giám đốc sân bay Odate-Noshiro ở tỉnh Akita, nhằm thu hút sự chú ý đến giống chó này.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_44.html">
+                    <img src="../images/batch-dsc00235-43725.jpg" alt="Phương Mỹ Chi, Hòa Minzy, Thanh Hà được tuyên dương">
+                    <p class="chuyen-muc">Văn hóa - Giải trí</p>
+                    <p class="mt-2 fw-bold news-name">Phương Mỹ Chi, Hòa Minzy, Thanh Hà được tuyên dương</p>
+                    <p class="description">Ca sĩ Phương Mỹ Chi, hoa hậu Nguyễn Thanh Hà - 2 gương mặt gen Z góp mặt trong lễ tuyên dương "Thanh niên tiên tiến làm theo lời Bác" lần thứ VIII, năm 2025.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_51.html">
+                    <img src="../images/Screenshot Capture - 2025-05-23 - 17-40-51.png" alt="Những trend ẩm thực của giới trẻ Hà thành 10 năm trước, ai còn nhớ chắc cũng 2 con rồi!">
+                    <p class="chuyen-muc">Du lịch và Ăn</p>
+                    <p class="mt-2 fw-bold news-name">Những trend ẩm thực của giới trẻ Hà thành 10 năm trước, ai còn nhớ chắc cũng 2 con rồi!</p>
+                    <p class="description">Tuy không rần rần khắp mạng xã hội như bây giờ nhưng các trend ẩm thực cách đây khoảng 10 năm cũng đã trở thành dấu ấn không thể quên với thế hệ 8x, 9x.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_61.html">
+                    <img src="../images/1706648062899.jpg" alt="7h22 - thời điểm vàng để đặt báo thức và ăn sáng">
+                    <p class="chuyen-muc">Đời sống</p>
+                    <p class="mt-2 fw-bold news-name">7h22 - thời điểm vàng để đặt báo thức và ăn sáng</p>
+                    <p class="description">Theo nghiên cứu, hầu hết hoạt động trong ngày - từ uống cà phê đến xin tăng lương - đều có “khung giờ vàng” để đạt hiệu quả tối ưu.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_68.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 07-25-32.png" alt="">
+                    <p class="chuyen-muc">Bạn đọc</p>
+                    <p class="mt-2 fw-bold news-name">Conan Gray – chàng mộng mơ (một bài thơ lục bát)</p>
+                    <p class="chuyen-muc">Thơ của Đặng Kim Ngân</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#newsCarousel" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#newsCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="border"></div>
+
+    <div class="news-carousel2">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+          <a href="tin_trong_nuoc.html">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Tin trong nước</h3>
+          </a>  
+        </div>
+        <div id="carouselTrongNuoc" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_18.html">
+                    <img src="../images/Screenshot Capture - 2025-05-19 - 17-40-08.png" alt="Bên trong căn nhà Bác Hồ từng sinh sống trước khi ra đi tìm đường cứu nước">
+                    <p class="mt-2 fw-bold news-name">Bên trong căn nhà Bác Hồ từng sinh sống trước khi ra đi tìm đường cứu nước</p>
+                    <p class="description">Căn nhà số 5 Châu Văn Liêm (quận 5) là một trong những di tích lịch sử vô cùng quý giá về Bác Hồ. Đây cũng là nơi Chủ tịch Hồ Chí Minh từng sinh sống trước khi ra đi tìm đường cứu nước.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_16.html">
+                    <img src="../images/Screenshot Capture - 2025-05-19 - 18-27-31.png" alt="Hà Nội khởi công cầu Tứ Liên gần 20.000 tỷ đồng">
+                    <p class="mt-2 fw-bold news-name">Hà Nội khởi công cầu Tứ Liên gần 20.000 tỷ đồng</p>
+                    <p class="description">Dự án đầu tư xây dựng cầu Tứ Liên và đường hai đầu cầu từ nút giao với đường Nghi Tàm đến nút giao với đường Trường Sa dự kiến hoàn thành vào năm 2027.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_17.html">
+                    <img src="../images/Screenshot Capture - 2025-05-19 - 18-02-14.png" alt="Thanh Hóa: Bảo vệ hòn Vọng Phu trước nguy cơ sụp đổ do sét đánh">
+                    <p class="mt-2 fw-bold news-name">Thanh Hóa: Bảo vệ hòn Vọng Phu trước nguy cơ sụp đổ do sét đánh</p>
+                    <p class="description">Thông tin từ UBND tỉnh Thanh Hóa, địa phương này đã quyết định chi 17 tỷ đồng để bảo vệ hòn Vọng Phu ở phường An Hưng, TP Thanh Hóa...</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_2.html">
+                    <img src="../images/Screenshot Capture - 2025-05-17 - 17-14-21.png" alt="Toàn bộ shipper và xe ôm công nghệ tại TP.HCM dự kiến dùng xe máy điện">
+                    <p class="mt-2 fw-bold news-name">Toàn bộ shipper và xe ôm công nghệ tại TP.HCM dự kiến dùng xe máy điện</p>
+                    <p class="description">Chương trình dự kiến chuyển đổi 400.000 phương tiện di chuyển của tài xế xe ôm công nghệ và giao hàng 2 bánh tại TP.HCM sang xe máy điện.</p>
+                    </a>
+                  </div>
+                  <div class="col-md-4" id="news">
+                    <a href="trang_chi_tiet_3.html">
+                      <img src="../images/Screenshot Capture - 2025-05-17 - 17-17-50.png" alt="Quốc hội chốt 6.623 tỷ đồng để miễn học phí, với 436/438 đại biểu có mặt bấm nút tán thành">
+                      <p class="mt-2 fw-bold news-name">Quốc hội chốt 6.623 tỷ đồng để miễn học phí, với 436/438 đại biểu có mặt bấm nút tán thành</p>
+                      <p class="description">Quốc hội đã thông qua Nghị quyết bổ sung dự toán chi thường xuyên ngân sách Nhà nước năm 2025, chốt phân bổ 6.623 tỷ đồng để miễn học phí.</p>
+                    </a>
+                  </div>
+                  <div class="col-md-4" id="news">
+                    <a href="trang_chi_tiet_72.html">
+                      <img src="../images/Screenshot Capture - 2025-06-07 - 23-34-16.png" alt="">
+                      <p class="mt-2 fw-bold news-name">Nhiều đoạn cao tốc qua miền Trung sẽ thông xe trước ngày 19/8</p>
+                      <p class="description">(Dân trí) - Phó Thủ tướng Thường trực Nguyễn Hòa Bình yêu cầu nhà thầu nỗ lực, tập trung tối đa trên công trường, phấn đấu thông tuyến các cao tốc qua một số tỉnh, thành miền Trung trước 19/8.</p>
+                    </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselTrongNuoc" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselTrongNuoc" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+  <div class="border"></div>
+
+  <div class="news-carousel3">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+          <a href="tin_quoc_te.html">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Tin quốc tế</h3>
+          </a>  
+        </div>
+        <div id="carouselQuocTe" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_30.html">
+                    <img src="../images/Screenshot Capture - 2025-05-20 - 22-34-54.png" alt="Anh và EU đạt thỏa thuận lịch sử hậu Brexit">
+                    <p class="mt-2 fw-bold news-name">Anh và EU đạt thỏa thuận lịch sử hậu Brexit, thiết lập lại quan hệ giữa hai bên</p>
+                    <p class="description">Anh và Liên minh châu Âu (EU) vừa đạt được thỏa thuận thiết lập lại quan hệ giữa hai bên sau Brexit (Anh rời khỏi EU) trong các lĩnh vực quyền đánh bắt cá, thương mại và quốc phòng.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_25.html">
+                    <img src="../images/Screenshot Capture - 2025-05-20 - 21-58-55.png" alt="Thành phố Nhật bổ nhiệm chó làm giám đốc sân bay">
+                    <p class="mt-2 fw-bold news-name">Thành phố Nhật bổ nhiệm chó làm giám đốc sân bay</p>
+                    <p class="description">Giới chức thành phố Odate bổ nhiệm hai anh em chó Akita làm giám đốc sân bay Odate-Noshiro ở tỉnh Akita, nhằm thu hút sự chú ý đến giống chó này.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_28.html">
+                    <img src="../images/Screenshot Capture - 2025-05-20 - 22-20-20.png" alt="Ukraine lên tiếng về điện đàm Trump – Putin, Bắc Kinh ủng hộ thỏa thuận hòa bình">
+                    <p class="mt-2 fw-bold news-name">Ukraine lên tiếng về điện đàm Trump – Putin, Bắc Kinh ủng hộ thỏa thuận hòa bình</p>
+                    <p class="description">Tổng thống Ukraine Volodymyr Zelensky hôm nay (20/5) đã đưa ra nhận định xoay quanh cuộc điện đàm giữa nhà lãnh đạo Nga Vladimir Putin và Tổng thống Mỹ Donald Trump.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_11.html">
+                    <img src="../images/Screenshot Capture - 2025-05-18 - 21-15-46.png" alt="Mỹ lên dây cót cho cuộc duyệt binh lớn tại thủ đô Washington">
+                    <p class="mt-2 fw-bold news-name">Mỹ lên dây cót cho cuộc duyệt binh lớn tại thủ đô Washington</p>
+                    <p class="description">Hàng nghìn binh sĩ và hàng trăm khí tài quân sự uy lực sẽ góp mặt trong lễ duyệt binh vào tháng tới tại thủ đô Washington, Mỹ.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_12.html">
+                    <img src="../images/Screenshot Capture - 2025-05-18 - 21-20-31.png" alt="Tin 3">
+                    <p class="mt-2 fw-bold news-name">UAE tặng Tổng thống Mỹ Donald Trump một giọt dầu mỏ khi nhà lãnh đạo công du Trung Đông</p>
+                    <p class="description">Các tiểu Vương quốc Ả rập Thống nhất (UAE) có món quà đặc biệt gửi tới Tổng thống Mỹ Donald Trump khi nhà lãnh đạo công du Trung Đông.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_13.html">
+                    <img src="../images/Screenshot Capture - 2025-05-18 - 21-58-19.png" alt="Sầu riêng Việt Nam thêm đối thủ cạnh tranh tại Trung Quốc">
+                    <p class="mt-2 fw-bold news-name">Sầu riêng Việt Nam thêm đối thủ cạnh tranh tại Trung Quốc</p>
+                    <p class="description">Campuchia vừa trở thành quốc gia Đông Nam Á mới nhất được Trung Quốc cấp phép xuất khẩu sầu riêng tươi, cạnh tranh với các "ông lớn" như Thái Lan, Việt Nam hay Malaysia.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselQuocTe" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselQuocTe" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="border"></div>
+
+    <div class="news-carousel4">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+          <a href="van_hoa_giai_tri.html" style="text-decoration: none;">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Văn hóa - Giải trí</h3>
+          </a>
+        </div>
+        <div id="carouselVanHoaGiaiTri" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_10.html">
+                    <img src="../images/Screenshot Capture - 2025-05-18 - 21-08-00.png" alt="'Mưa lửa' có 33 anh tài - hình ảnh ấn tượng, hụt hẫng kịch bản">
+                    <p class="mt-2 fw-bold news-name">'Mưa lửa' có 33 anh tài - hình ảnh ấn tượng, hụt hẫng kịch bản</p>
+                    <p class="description">"Mưa lửa" sở hữu nhiều yếu tố chiều lòng khán giả của Anh trai vượt ngàn chông gai. Tuy nhiên, nếu xét dưới góc độ một tác phẩm điện ảnh, bộ phim vẫn còn nhiều điều cần cải thiện.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_44.html">
+                    <img src="../images/batch-dsc00235-43725.jpg" alt="Phương Mỹ Chi, Hòa Minzy, Thanh Hà được tuyên dương">
+                    <p class="mt-2 fw-bold news-name">Phương Mỹ Chi, Hòa Minzy, Thanh Hà được tuyên dương</p>
+                    <p class="description">Ca sĩ Phương Mỹ Chi, hoa hậu Nguyễn Thanh Hà - 2 gương mặt gen Z góp mặt trong lễ tuyên dương "Thanh niên tiên tiến làm theo lời Bác" lần thứ VIII, năm 2025.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_37.html">
+                    <img src="../images/Screenshot Capture - 2025-05-21 - 20-56-40.png" alt="'Doraemon 44' - sự kỳ diệu của hội họa">
+                    <p class="mt-2 fw-bold news-name">'Doraemon: Nobita và cuộc phiêu lưu vào thế giới trong tranh' - sự kỳ diệu của hội họa</p>
+                    <p class="description">Nobita và nhóm bạn giải cứu vương quốc Artoria khỏi nguy cơ mất sắc màu vĩnh viễn, trong phần "Doraemon" thứ 44.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_1.html">
+                      <img src="../images/940eea9d-6d0f-438b-b287-49a4473fdc1f.jpg" alt="Conan Gray biểu diễn trong lễ tôn vinh Republic Records tại dạ tiệc vinh danh Hall of Fame GRAMMY 2025">
+                      <p class="mt-2 fw-bold news-name">Conan Gray biểu diễn trong lễ tôn vinh Republic Records</p>
+                      <p class="description">Vừa qua, ngày 16/5, Conan Gray biểu diễn trong khuôn khổ màn tri ân đặc biệt dành cho Republic Records, hãng thu âm được vinh danh tại Dạ tiệc Hall of Fame GRAMMY...</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                    <a href="trang_chi_tiet_5.html">
+                        <img src="../images/Screenshot Capture - 2025-05-17 - 22-02-44.png" alt="Liên tiếp các sân khấu tại TP.HCM ngừng hoạt động: Khép lại thời vàng son, thị trường chứng kiến một thế hệ nghe nhạc đã khác!"">
+                        <p class="mt-2 fw-bold news-name">Liên tiếp các sân khấu tại TP.HCM ngừng hoạt động: Khép lại thời vàng son,</p>
+                        <p class="description">Việc 2 sân khấu lâu đời, gắn liền với nhiều thế hệ khán giả đồng loạt ngừng hoạt động cho thấy một thực tế về thị trường âm nhạc - giải trí hiện nay.</p>
+                    </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_40.html">
+                    <img src="../images/phuongthanh2-47836.jpg" alt="Võ Hạ Trâm, Văn Mai Hương gây ấn tượng khi hát ở chùa Tam Chúc">
+                    <p class="mt-2 fw-bold news-name">Võ Hạ Trâm, Văn Mai Hương gây ấn tượng khi hát ở chùa Tam Chúc</p>
+                    <p class="description">Ca sĩ Võ Hạ Trâm "cháy hết mình" trong chương trình nghệ thuật "Hào quang Tam Chúc" khi thể hiện ấn tượng ca khúc "Viết tiếp câu chuyện hòa bình".</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselVanHoaGiaiTri" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselVanHoaGiaiTri" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+        
+  
+  <div class="border"></div>
+
+  <div class="news-carousel5">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+          <a href="du_lich_va_an_.html" style="text-decoration: none;">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Du lịch và Ăn</h3>
+          </a>
+        </div>
+        <div id="carouselDuLichVaAn" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_14.html">
+                    <img src="../images/Screenshot Capture - 2025-05-18 - 22-04-42.png" alt="Vietnam Airlines, Vietjet cấm khách dùng sạc dự phòng trên máy bay">                    
+                    <p class="mt-2 fw-bold news-name">Vietnam Airlines, Vietjet cấm khách dùng sạc dự phòng trên máy bay</p>
+                    <p class="description">Vietnam Airlines, Vietjet vừa khuyến cáo hành khách lấy sạc dự phòng ra khỏi hành lý xách tay, để ở chỗ dễ quan sát và không sử dụng trong quá trình bay.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_46.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-09-25.png" alt="Đi Đà Lạt thế nào khi sân bay Liên Khương đóng cửa?">                    
+                    <p class="mt-2 fw-bold news-name">Đi Đà Lạt thế nào khi sân bay Liên Khương đóng cửa?</p>
+                    <p class="description">Sân bay Liên Khương tạm đóng cửa gây khó khăn cho việc di chuyển của du khách, đặc biệt là khu vực miền Bắc. Khi lựa chọn máy bay hoặc tàu hỏa, du khách phải...</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_47.html">
+                    <img src="../images/Screenshot Capture - 2025-05-21 - 22-42-01.png" alt="Ảnh chụp bãi biển Nha Trang từ trên cao bất ngờ 'hot' mạng xã hội">                    
+                    <p class="mt-2 fw-bold news-name">Ảnh chụp bãi biển Nha Trang từ trên cao bất ngờ 'hot' mạng xã hội</p>
+                    <p class="description">Bức ảnh bãi tắm Hòn Chồng (thành phố Nha Trang, Khánh Hòa) chụp từ trên cao khiến không ít người ngỡ ngàng trước khung cảnh biển xanh, nắng vàng và...</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_51.html">
+                    <img src="../images/Screenshot Capture - 2025-05-23 - 17-40-51.png" alt="Những trend ẩm thực của giới trẻ Hà thành 10 năm trước, ai còn nhớ chắc cũng 2 con rồi!">                    
+                    <p class="mt-2 fw-bold news-name">Những trend ẩm thực của giới trẻ Hà thành 10 năm trước, ai còn nhớ chắc cũng 2 con rồi!</p>
+                    <p class="description">Tuy không rần rần khắp mạng xã hội như bây giờ nhưng các trend ẩm thực cách đây khoảng 10 năm cũng đã trở thành dấu ấn không thể quên với thế hệ 8x, 9x.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_52.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-10-04.png" alt="Đà Nẵng, Bangkok là những điểm đến được gia đình Việt quan tâm nhất trong kỳ nghỉ hè">                    
+                    <p class="mt-2 fw-bold news-name">Đà Nẵng, Bangkok là những điểm đến được gia đình Việt quan tâm nhất trong kỳ nghỉ hè</p>
+                    <p class="description">Đà Nẵng, Nha Trang, Đà Lạt, Phú Quốc hay Vũng Tàu là những điểm đến trong nước được các gia đình Việt tìm kiếm nhiều nhất trong mùa hè 2025.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_53.html">
+                  <img src="../images/Screenshot Capture - 2025-05-23 - 18-04-42.png" alt="Loại quả rẻ bèo, không lo 'ngậm' hóa chất được ví như “quốc hồn quốc tuý” ở miền Bắc dịp hè">                 
+                  <p class="mt-2 fw-bold news-name">Loại quả rẻ bèo, không lo "ngậm" hóa chất được ví như “quốc hồn quốc tuý” ở miền Bắc dịp hè</p>
+                  <p class="description">Thơm ngon, bổ dưỡng, giá rẻ và an toàn, loại quả này luôn được săn đón mỗi khi hè về vì dễ ăn, dễ chế biến và cực kỳ mát lạnh.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselDuLichVaAn" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselDuLichVaAn" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <div class="border"></div>
+
+  <div class="news-carousel6">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+          <a href="doi_song.html" style="text-decoration: none;">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Đời sống</h3>
+          </a>
+        </div>
+        <div id="carouselDoiSong" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_58.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 07-48-07.png" alt="Quán cafe đầu tiên cấm khách dùng laptop ngồi làm việc">                    
+                    <p class="mt-2 fw-bold news-name">Quán cafe đầu tiên cấm khách dùng laptop ngồi làm việc</p>
+                    <p class="description">Quán cafe đau đầu vì đông khách nhưng doanh thu không tăng do mọi người chỉ gọi một ly nước rồi ngồi làm việc trong nhiều giờ.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_61.html">
+                    <img src="../images/1706648062899.jpg" alt="7h22 - thời điểm vàng để đặt báo thức và ăn sáng">                    
+                    <p class="mt-2 fw-bold news-name">7h22 - thời điểm vàng để đặt báo thức và ăn sáng</p>
+                    <p class="description">Theo nghiên cứu, hầu hết hoạt động trong ngày - từ uống cà phê đến xin tăng lương - đều có “khung giờ vàng” để đạt hiệu quả tối ưu.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_63.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-20-58.png" alt="Phía sau video cụ bà 90 tuổi ở Yên Bái trốn con cháu trèo cổng đi chơi">                   
+                    <p class="mt-2 fw-bold news-name">Phía sau video cụ bà 90 tuổi ở Yên Bái trốn con cháu trèo cổng đi chơi</p>
+                    <p class="description">Phía sau video cụ bà 90 tuổi trốn con cháu bắc thang trèo cổng đi chơi là câu chuyện vừa hài hước vừa đáng thương.</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_60.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-20-07.png" alt="Cặp đôi Trung Quốc làm đám cưới ở Haidilao, hóa đơn dài 2 m">                   
+                    <p class="mt-2 fw-bold news-name">Cặp đôi Trung Quốc làm đám cưới ở Haidilao, hóa đơn dài 2m</p>
+                    <p class="description">Đám cưới độc đáo của cặp vợ chồng trẻ Trung Quốc được tổ chức tại nhà hàng lẩu với 140 khách mời tham dự.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_59.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-20-01.png" alt="10 năm nhìn lại: Không nhà, không xe, chỉ có nợ">                    
+                    <p class="mt-2 fw-bold news-name">Nghĩ chậm: 10 năm nhìn lại: Không nhà, không xe, chỉ có nợ</p>
+                    <p class="description">Bạn bè mua nhà tậu xe hơi, tôi vẫn phải xớt 60% lương gồng nợ thẻ tín dụng: Lơ đãng nhỏ đến khoản nợ to.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_62.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-20-41.png" alt="Thấy gì từ cơn sốt Bắc Bling, Trống Cơm?">
+                    <p class="mt-2 fw-bold news-name">Nhận định: Thấy gì từ cơn sốt Bắc Bling, Trống Cơm?</p>
+                    <p class="description">Những sản phẩm âm nhạc như "Bắc Bling" hay "Trống Cơm" bùng nổ trên mạng xã hội, phản ánh nhu cầu tìm về văn hóa truyền thống của Gen Z...</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselDoiSong" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselDoiSong" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <div class="border"></div>
+  
+  <div class="news-carousel7">
+      <div class="container my-4 align-items-center">
+        <div class="news-title">
+          <a href="ban_doc.html" style="text-decoration: none;">
+            <h3><img src="../images/Thiết_kế_chưa_có_tên_2-removebg-preview (2).png" alt="" style="width: 50px; height: 50px;">Bạn đọc</h3>
+          </a>
+        </div>
+        <div id="carouselBanDoc" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_66.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 07-25-51.png" alt="">
+                    <p class="mt-2 fw-bold news-name">Câu chuyện về Conan Gray - nghệ sĩ của tâm hồn tôi</p>
+                    <p class="description">Với nhiều người, Conan Gray có lẽ là một cái tên xa lạ. Nhưng với tôi, anh ấy còn hơn cả một nghệ sĩ.</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_69.html">
+                    <img src="../images/Screenshot Capture - 2025-06-10 - 22-47-58.png" alt="">
+                    <p class="mt-2 fw-bold news-name">Khúc Nhạc Buồn Cho Kẻ Đa Sầu (bài thơ này dành cho những ai yêu conan gray)</p>
+                    <p class="description">(Thơ theo phong cách Hàn Mặc Tử)</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_70.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 07-51-41.png" alt="">
+                    <p class="mt-2 fw-bold news-name">Thơ: "Superache" – Bản tình ca của những vết thương chưa lành</p>
+                    <p class="description">"Em nói tình yêu như phim, mà anh chỉ là vai phụ không lời thoại."</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row">
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_67.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 10-34-39.png" alt="">
+                    <p class="mt-2 fw-bold news-name">Thày cúng Làng Ngòi Loi: Truyện ngắn của Vũ Quốc Văn</p>
+                    <p class="description">"Và chao ơi, người thập phương kéo đến Ngòi Loi đông đến mức dã man."</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_68.html">
+                    <img src="../images/Screenshot Capture - 2025-06-04 - 07-25-32.png" alt="">
+                    <p class="mt-2 fw-bold news-name">Conan Gray – chàng mộng mơ (một bài thơ lục bát)</p>
+                    <p class="description">Thơ của Đặng Kim Ngân</p>
+                  </a>
+                </div>
+                <div class="col-md-4" id="news">
+                  <a href="trang_chi_tiet_71.html">
+                    <img src="https://i.redd.it/0y8hypizlc3f1.jpeg" alt="">
+                    <p class="mt-2 fw-bold news-name">Lời bài hát tiếng Anh: This Song của Conan Gray (Tạm dịch: Bài Hát Này)</p>
+                    <p class="description">This Song is the first single off of Conan Gray’s fourth album, Wishbone. It released on May 30th...</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselBanDoc" data-bs-slide="prev" style="position: relative; right: 20000px;">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; right: 150px; bottom: 190px;"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselBanDoc" data-bs-slide="next">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true" style="position: relative; left: 150px;"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <div class="border"></div>
+
+  <div class="media-container">
+    <div class="media-title">
+      <h2>✮ ⋆₊˚⋆°✩ <div style="font-family: BHN Editorial New Ultra Light Italic; font-size: 50px;">media</div> ✮ ⋆₊˚⋆°✩</h2>
+    </div>
+    <div class="media-subtitle">
+      <h2>✮ ⋆₊˚⋆°✩ shorts ✮ ⋆₊˚⋆°✩</h2>
+    </div>
+    <div class="media-box-border-main"></div>
+      <div class="video-player">
+        <video controls width="150" height="300">
+            <source style="width: 150; height: 300;" src="../vid/Download.mp4" type="video/mp4" />
+        </video>
+        <div class="media-box-border"></div>
+        <video controls width="150" height="300">
+            <source style="width: 150; height: 300;" src="../vid/Download (1).mp4" type="video/mp4" />
+        </video>
+        <div class="media-box-border"></div>
+        <video controls width="150" height="300">
+            <source style="width: 150; height: 300;" src="../vid/Download (2).mp4" type="video/mp4" />
+        </video><div class="media-box-border"></div>
+        <video controls width="150" height="300">
+            <source style="width: 150; height: 300;" src="../vid/Download (3).mp4" type="video/mp4" />
+        </video>
+        <div class="media-box-border"></div>
+        <video controls width="150" height="300">
+            <source style="width: 150; height: 300;" src="../vid/Download (4).mp4" type="video/mp4" />
+        </video>
+        <div class="media-box-border"></div>
+        <video controls width="150" height="300">
+            <source style="width: 150; height: 300;" src="../vid/Download (5).mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="media-box-border"></div>
+      <div class="media-box-border"></div>
+      <div class="media-box-border"></div>
+      <div class="media-subtitle-2">
+        <h2>✮ ⋆₊˚⋆°✩ video ✮ ⋆₊˚⋆°✩</h2>
+      </div>
+      <div class="media-box-border"></div>
+      <div class="media-box-border-main"></div>
+      <div class="video-player2">
+        <iframe width="500" height="250" style="position: relative; left: 5px;" src="https://www.youtube.com/embed/qcs4Wvhmnmk" title="Conan Gray, l&#39;artiste de la génération Z" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="media-box-border"></div>
+        <video controls width="500" height="250">
+          <source style="width: 500; height: 250;" src="../vid/AQNC_5hKDhlcm9M29wn0svL1DuiFzXM_ocYqsHDf4tH6j1aXLtnvZWkMrA81mkd8gxx5zAaHWDLzV7bZoo7sFuSKlGGB8BeeaohVJjU.mp4" type="video/mp4" />
+        </video>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="music-container">
+    <div class="music-title">
+      <h2>♫⋆｡♪ ₊˚♬ ﾟ. <div style="font-family: BHN Editorial New Ultra Light Italic; font-size: 50px;">music</div> ♫⋆｡♪ ₊˚♬ ﾟ.</h2>
+    </div>
+    <div class="music-box-border-main"></div>
+    <div class="music-box-border"></div>
+    <div class="music-player">
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/6uKYIPYO1sFJGEqACnrsg6?utm_source=generator" width="300" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/7FuR11T9HhDZm3ph4WABui?utm_source=generator" width="300" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0EhEm5SjshDb5BmRck6sJX?utm_source=generator" width="300" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="music-box-border"></div>
+    <div class="music-title-2">
+      <h2>♫⋆｡♪ ₊˚♬ ﾟ. <div style="font-family: BHN Editorial New Ultra Light Italic; font-size: 50px;">audio</div> ♫⋆｡♪ ₊˚♬ ﾟ.</h2>
+    </div>
+    <div class="music-box-border"></div>
+    <div class="music-box-border-main"></div>
+    <div class="audio-player">
+      <audio controls src="../audio/ACGC_5_AM.mp3"></audio>
+      <audio controls src="../audio/ACGC_5_PM.mp3"></audio>
+      <audio controls src="../audio/NH-BGM_24Hour_05_Sunny (online-audio-converter.com).mp3"></audio>
+    </div>
+  </div>
+
+  <button id="scrollTopBtn" class="btn btn-primary">
+      ↑ Lên đầu
+  </button>
+
+  <footer class="footer bg-dark text-light py-5">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 mb-4 ">
+                    <h5 class="mb-3 text-center">Menu</h5>
+                    <ul class="list-unstyled text-center">
+                        <li>
+                            <a href="../html/trang-chu.html" class="btn btn-link text-light">Trang chủ</a>
+                        </li>
+                        <li>
+                            <a href="../html/tin_trong_nuoc.html" class="btn btn-link text-light">Tin trong nước</a>
+                        </li>
+                        <li>
+                            <a href="../html/DangNhap.html" class="btn btn-link text-light">Đăng nhập</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 text-center">
+                    <h3 class="mb-3">Tòa Soạn</h3>
+                    <ul class="list-unstyled">
+                        <li><strong>Địa chỉ:</strong> Số Nhà 3, Ngõ 68, Đường Quang Trung, Thành Phố Việt Trì, Tỉnh Phú Thọ</li>
+                        <li><strong>Điện thoại:</strong> 0858412999</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 text-center">
+                    <h5 class="mb-3">Theo Dõi Chúng Tôi</h5>
+                    <a href="https://www.facebook.com/angngan.978626/" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://x.com/sallym00mm00m" class="text-light me-3"><i class="fab fa-x"></i></a>
+                    <a href="https://www.instagram.com/sally_ngan_dang/" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@spreadlove690" class="text-light me-3"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://open.spotify.com/user/31kngt232moyl34cy5q27v7t3vwe" class="text-light"><i class="fab fa-spotify"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+        <small class="copyright">&copy; 2025 Sally Dang. Tất cả quyền được bảo lưu.</small>
+        </div>
+    </footer>
+
+  <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let scrollTopBtn = document.getElementById("scrollTopBtn");
+
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 200) {
+                    scrollTopBtn.style.display = "block";
+                } else {
+                    scrollTopBtn.style.display = "none";
+                }
+            });
+
+            scrollTopBtn.addEventListener("click", function () {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+    </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script async src="//www.instagram.com/embed.js"></script>
+  <script async src="//www.instagram.com/embed.js"></script>
+  <script type="module" src="../js/search.js"></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/config.js"></script>
+  <script type="module" src="../js/date-time.js"></script>
+</body>
+</html>

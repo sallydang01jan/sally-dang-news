@@ -1,0 +1,279 @@
+@media screen and (max-width: 780px) {
+  body {
+    width: 100%; /* The width is 100%, when the viewport is 800px or smaller */
+  }
+}
+
+@font-face {
+     font-family: "BHN Editorial New Ultra Light";
+     src: url("../fonts/BHN Editorial New Ultra Light.ttf") format("truetype");
+     }
+    
+
+body{
+  font-family: "Roboto", sans-serif;
+}
+
+h4{
+  position: relative;
+  top: 3px;
+  font-size: 65px;
+}
+
+.branding {
+background-color: #A7A2C0;padding: 10px 15px;
+}
+
+.branding h4{
+  color: white;
+  font-family: 'BHN Editorial New Ultra Light';
+  text-align: center;
+}
+
+.branding a{
+  text-decoration: none;
+}
+
+.navbar-container{
+  display: flex;
+  justify-items: center; 
+}
+
+.navbar-custom {
+  background-color: #A7A2C0;
+  color: white;
+}
+
+.navbar-custom .nav-link {
+  background-color: #A7A2C0;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.5s;
+  transition: color 0.5s;
+  border-radius: 5px;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #A7A2C0;
+  background-color: white;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+  
+.login-btn{
+  margin: 20px;
+  background-color: white;
+  color: #A7A2C0;
+  cursor: pointer;
+  transition: background-color 0.5s;
+  transition: color 0.5s;
+  padding: 7px 14px;
+  border-radius: 5px;
+  position: relative;
+  left: 20px;
+  bottom: 12px;
+  width: 100px;
+  height: 40px;
+}
+
+
+.login-btn a {
+  text-decoration: none;
+  color: #A7A2C0;
+  background-color: white;
+  font-size: 15px;
+  transition: color 0.5s;
+  cursor: pointer;
+  text-align: center;
+}
+
+.login-btn a:hover {
+  color: white;
+}
+
+.search-bar {
+  margin: 10px;
+  padding: 10px;
+  display: flex;
+  position: relative;
+  left: 50px;
+  bottom: 12px;
+  
+}
+    
+#search-input {
+  padding: 8px;
+  width: 200px;
+  height: 40px;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+    
+#search-btn {
+  padding: 7px 14px;
+  border: 1px solid white;
+  background: #A7A2C0;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.5s;
+  transition: color 0.5s;
+  transition: border 0.5s;
+  height: 40px;
+}
+    
+#search-btn:hover {
+  background-color: white;
+  color: black;
+  border: 1px solid black;
+}
+
+#top-info {
+  border-bottom: 1px solid #ccc;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  font-size: 15px;
+  text-decoration: none;
+  border: none;
+  position: relative; 
+  bottom: 1px;
+  left: 20px;
+}
+
+.header-border{
+  border: 1px solid white;
+}
+
+#news{
+  display:grid;
+  
+}
+
+.news-container{
+    margin: 25px 75px 25px 75px;
+    padding: 25px 75px 25px 75px;
+    border: 2px solid #dbdbdb;
+}
+.news-container h3{
+    font-size: 40.5px;
+    font-weight: bold;
+    color: black;
+    text-align: left;
+    margin: 0px 0px 20px 0px;
+}
+
+.news-header{
+    font-size: 30px;
+    font-weight: lighter;
+    color: black;
+    margin: 0px 0px 20px 0px;
+    text-align: left;
+    position: relative;
+    bottom: 5px;
+}
+.image{
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-gap: 25px 10px;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px; 
+    justify-content: center;
+}
+.image img{
+    border-radius: 10px;
+    text-align: center;
+}
+.content img{
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    justify-self: center;
+}
+.author{
+    font-size: 15px;
+    color: black;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-align: left;
+    position: relative;
+    bottom: 15px;
+}
+
+.author a{
+  text-decoration: none;
+  color: black;
+  cursor: pointer;
+  transition: color 0.5s;
+}
+
+.author a:hover{
+  color: #A7A2C0;
+}
+
+.subtitle{
+  font-size: 25px;
+  color: black;
+}
+.content{
+    font-size: 20.5px;
+    color: black;
+    margin: 0px 0px 0px 0px;
+    line-height: 30px;
+    white-space: pre-line;
+}
+.content h5{
+    font-size: 50px;
+    font-weight: bold;
+    color: black;
+    text-align: center;
+    margin: 0px 0px 20px 0px;
+}
+
+.content h6{
+    font-size: 25px;
+    font-weight: bold;
+    color: black;
+    margin: 0px 0px 20px 0px;
+}
+.content ul li{
+  line-height: 25px;
+}
+.content iframe, .content blockquote, .content video{
+  display: flex;
+  justify-self: center;
+}
+
+.newstype{
+  font-size: 25px;
+  margin: auto;
+  padding: auto;
+  position: relative;
+  bottom: 5px;
+  font-weight: bold;
+}
+.newstype a{
+  text-decoration: none;
+}
+.newstype p{
+  color: black;
+  text-decoration: none;
+  transition: color 0.5s;
+  cursor: pointer;
+}
+
+.newstype p:hover{
+  color: #A7A2C0;
+}
+
+#news{
+  margin: 10px 0;
+}

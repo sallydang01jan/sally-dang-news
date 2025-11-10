@@ -1,0 +1,452 @@
+    @font-face {
+     font-family: "BHN Editorial New Ultra Light";
+     src: url("../fonts/BHN\ Editorial\ New\ Ultra\ Light.ttf") format("truetype");
+     }
+    @font-face {
+     font-family: "BHN Editorial New Ultra Light Italic";
+     src: url("../fonts/BHN\ Editorial\ New\ Ultra\ Light\ Italic.ttf") format("truetype");
+     }
+    
+@media screen and (max-width: 780px) {
+  body {
+    width: 100%; /* The width is 100%, when the viewport is 800px or smaller */
+  }
+}
+.search-bar {
+    min-width: 50px;
+}
+
+#search-input {
+    width: 0;
+    opacity: 0;
+    transition: width 0.3s ease, opacity 0.3s ease;
+    overflow: hidden;
+}
+
+#search-input.active {
+    width: 200px;
+    opacity: 1;
+}
+
+
+body{
+  font-family: "Roboto", sans-serif;
+}
+
+h4{
+  position: relative;
+  top: 3px;
+  font-size: 65px;
+}
+
+.branding {
+background-color: #A7A2C0;
+padding: 10px 15px;
+}
+
+.branding h4{
+  color: white;
+  font-family: 'BHN Editorial New Ultra Light';
+  text-align: center;
+}
+
+.branding a{
+  text-decoration: none;
+}
+
+.navbar-container{
+  display: flex;
+  justify-items: center; 
+}
+
+.navbar-custom {
+  background-color: #A7A2C0;
+  color: white;
+}
+
+.navbar-custom .nav-link {
+  background-color: #A7A2C0;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.5s;
+  transition: color 0.5s;
+  border-radius: 5px;
+}
+
+.navbar-custom .nav-link:hover {
+  color: #A7A2C0;
+  background-color: white;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+  
+.login-btn{
+  margin: 30px;
+  background-color: white;
+  color: #A7A2C0;
+  cursor: pointer;
+  transition: background-color 0.5s;
+  transition: color 0.5s;
+  padding: 7px 14px;
+  border-radius: 5px;
+  position: relative;
+  left: 20px;
+  bottom: 12px;
+  width: 120px;
+  height: 40px;
+}
+
+
+.login-btn a {
+  text-decoration: none;
+  color: #A7A2C0;
+  background-color: white;
+  font-size: 15px;
+  transition: color 0.5s;
+  cursor: pointer;
+  text-align: center;
+}
+
+.login-btn a:hover {
+  color: white;
+}
+
+.search-bar {
+  margin: 10px;
+  padding: 10px;
+  display: flex;
+  position: relative;
+  left: 50px;
+  bottom: 12px;
+  
+}
+    
+#search-input {
+  padding: 8px;
+  width: 200px;
+  height: 40px;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+    
+#search-btn {
+  padding: 7px 14px;
+  border: 1px solid white;
+  background: #A7A2C0;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.5s;
+  transition: color 0.5s;
+  transition: border 0.5s;
+  height: 40px;
+}
+    
+#search-btn:hover {
+  background-color: white;
+  color: black;
+  border: 1px solid black;
+}
+
+#top-info {
+  border-bottom: 1px solid #ccc;
+  padding: 0.5rem 1rem;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  position: relative; 
+  bottom: 1px;
+  left: 20px;
+}
+
+.header-border{
+  border: 1px solid white;
+}
+
+.section-title{
+  position: relative;
+  top: 20px;
+  font-family: BHN Editorial New Ultra Light;
+}
+
+.section-title h2{
+  font-size: 50px;
+}
+   
+.border {
+  border: 1px solid #a7a2c0;
+  position: relative;
+  bottom: 120px;
+}
+
+#news{
+  display:grid;
+}
+
+.headline-title{
+  text-align: center;
+  position: relative;
+  top: 60px;
+  font-family: "BHN Editorial New Ultra Light Italic";
+}
+.headline-title h1{
+  font-size: 75px;
+  color: black;
+  text-decoration: none;
+}
+
+.headline{
+  position: relative;
+  top: 90px;
+}
+
+.headline-newstype{
+  font-size: 15.5px;
+  display: flex;
+  position: relative;
+  top: 15px;
+}
+
+.headline p{
+  text-align: justify;
+  position: relative;
+  bottom: 5px;
+}
+.headline img{
+  align-items: center;
+  width: 350px;
+  height: 200px;
+  display: flex;
+  justify-self: center;
+}
+
+.headline a{
+  text-decoration: none;
+  color: black;
+}
+
+
+.headline-container{
+  text-align: center;
+  border: none;
+  padding: 118px 118px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  bottom: 20px;
+}
+
+.headline-container img, .headline-container a{
+  width: 1380px;
+  height: 250px;
+}
+
+.content-block{
+  align-items: center;
+}
+.news-title{
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.5s;
+  font-family: BHN Editorial New Ultra Light Italic;
+}
+
+.news-title h3{
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.5s;
+  font-size: 50px;
+  position: relative;
+  bottom: 10px;
+}
+
+.news-title h3:hover{
+  color: #a7a2c0;
+}
+
+.news-title img{
+  width: 50px;
+  height: 50px;
+  position: relative;
+  bottom: 10px;
+}
+
+
+.chuyen-muc{
+  text-align: center;
+  font-size: 15.5px;
+  position: relative;
+  top: 10px;
+}
+
+
+.newstype{
+  font-size: 15px;
+  display: flex;
+  position: relative;
+  top: 5px;
+  font-weight: bold;
+}
+
+.news-carousel, .news-carousel2, .news-carousel3, .news-carousel4, .news-carousel5, .news-carousel6, .news-carousel7, .news-box{
+  margin: 10px 0;
+  padding: 10px;
+  background-color: white;
+  display: flex;
+  position: relative;
+  bottom: 120px;
+}
+
+.news-carousel a, .news-carousel2 a, .news-carousel3 a, .news-carousel4 a, .news-carousel5 a, .news-carousel6 a, .news-carousel7 a{
+  text-decoration: none;
+  color: black;
+}
+
+.news-carousel p, .news-carousel2 p, .news-carousel3 p, .news-carousel4 p, .news-carousel5 p, .news-carousel6 p, .news-carousel7 p{
+  text-align: justify;
+  color: black;
+  font-size: 15px;
+}
+
+.carousel-item img {
+  object-fit: cover;
+  border-radius: 8px;
+  width: 350px;
+  height: 200px;
+  display: flex;
+  justify-self: center;
+}
+
+.carousel-item p {
+  margin-top: 10px;
+  font-size: 16px;
+  display: flex;
+  text-align: justify;
+}
+
+.news-name{
+  position: relative;
+  top: 5px;
+}
+
+.description{
+  font-size: 15px;
+  color: #888888;
+  margin-top: 10px;
+  position: relative;
+  bottom: 5px;
+  text-align: justify;
+}
+
+img{
+  width: 350px;
+  height: 200px;
+}
+
+.media-container{
+  margin: 78px 98px;
+  padding: 78px 98px;
+  background-color: #B0adcd;
+  border: 10px solid #a7a2c0;
+  border-radius: 12px;
+  position: relative;
+  bottom: 40px;
+}
+.music-container{
+    margin: 78px 98px;
+    padding: 78px 98px;
+    background-color: #B0adcd;
+    border: 10px solid #a7a2c0;
+    border-radius: 12px;
+    position: relative;
+    bottom: 40px;
+}
+.media-title{
+  font-size: 50px;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  bottom: 40px;
+}
+.media-subtitle{
+  font-size: 30px;
+  color: #ffffff;
+  text-align: center;
+  font-family: BHN Editorial New Ultra Light;
+}
+
+.media-subtitle-2{
+  font-size: 30px;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  top: 15px;
+  font-family: BHN Editorial New Ultra Light;
+}
+
+.video-player, .video-player2{
+    display: flex;
+    position: relative;
+    top: 30px;
+}
+.video-player video{
+  position: relative;
+  right: 25px;
+}
+
+
+.video-player2 ỉframe, .video-player2 video{
+  position: relative;
+  left: 5px;
+}
+
+.media-box-border, .music-box-border{
+  border: 10px solid #B0adcd;
+}
+.media-box-border-main, .music-box-border-main{
+  border: #ffffff 1px solid;
+}
+
+
+.music-title{
+    font-size: 50px;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    bottom: 40px;
+  }
+  
+
+.music-title-2{
+    font-size: 75px;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    top: -5px;
+}
+.audio-player{
+    display: flex;
+    position: relative;
+    top: 35px;
+    align-items: center;
+}
+
+.audio-player audio{
+    width: 100%;
+    align-items: center;
+    justify-items: center;
+}
+
+
+
